@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2B Automation Use Case</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Automation Use Case: Automated Supplier Invoice Processing</h1>
+    <p class="subtitle">One-Line Summary: Reduce manual invoice approvals and mismatched records in Procurement & Finance.</p>
+
+    <section>
+      <h2>1. Problem & Evidence</h2>
+      <p>Finance teams spend 20–30% of their time reconciling supplier invoices manually. According to <strong>Deloitte’s 2023 Global CPO Survey</strong>, 54% of procurement leaders face delays and errors in invoice approvals, leading to supplier disputes and payment delays.</p>
+      <img src="assets/proof.png" alt="Proof Evidence" class="proof">
+    </section>
+
+    <section>
+      <h2>2. Stakeholders</h2>
+      <ul>
+        <li><strong>Finance Team:</strong> Approves invoices and ensures compliance.</li>
+        <li><strong>Procurement Team:</strong> Onboards vendors and manages purchase orders.</li>
+        <li><strong>Vendors:</strong> Submit invoices and expect timely payments.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. KPIs & Impact</h2>
+      <ul>
+        <li> 60% reduction in invoice processing time (from 10 days → 4 days).</li>
+        <li> 40% fewer mismatched records due to automated matching with POs.</li>
+        <li> Cost savings from reduced late-payment penalties and disputes.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Multi-Step Use Case Workflow</h2>
+      <ol>
+        <li>Vendor submits invoice (PDF/Excel/email attachment).</li>
+        <li>System extracts key fields via OCR/Invoice API (e.g., Nanonets, Google Document AI).</li>
+        <li>Automated 3-way match with Purchase Order & Delivery Note from ERP (e.g., SAP/Oracle/Zoho).</li>
+        <li>Approval workflow triggered → routed to Finance Manager.</li>
+        <li>On approval, payment scheduled in ERP/Bank API.</li>
+        <li>Status update sent to vendor + logged in Finance dashboard.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>5. Development Approach</h2>
+      <ul>
+        <li>Use OCR API (Google Document AI / Nanonets) to extract invoice data.</li>
+        <li>Integrate with ERP via REST APIs to fetch PO & Delivery Note.</li>
+        <li>Approval system built via Slack/MS Teams + Webhooks.</li>
+        <li>Payment execution via Bank’s API.</li>
+        <li>Audit logs stored in a secure database (Postgres/Mongo).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Failure Modes</h2>
+      <ul>
+        <li><strong>API Downtime:</strong> Fallback to manual processing queue.</li>
+        <li><strong>Missing Data:</strong> Flag invoice for human validation before approval.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. Security & Privacy</h2>
+      <p>Invoices contain sensitive financial data. Data must be encrypted (AES-256) at rest and TLS in transit. Access control via role-based authentication (OAuth2). Logs must comply with GDPR & SOC2 requirements.</p>
+    </section>
+
+    <section>
+      <h2>8. Rollout Plan</h2>
+      <ol>
+        <li><strong>Phase 1:</strong> Pilot with one vendor, test OCR accuracy and ERP integration.</li>
+        <li><strong>Phase 2:</strong> Expand to 5 key vendors, enable automated approvals.</li>
+        <li><strong>Phase 3:</strong> Full rollout across all vendors + integrate with payment API.</li>
+      </ol>
+    </section>
+  </div>
+</body>
+</html>
